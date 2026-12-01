@@ -43,8 +43,10 @@ export class NotificationService {
 
         // Format the plan items into list
         let planList = "";
-        for (const item of planItems)
-            planList = planList + `\n  - ${item.food.name} (${item.assigned} - ${GetTypeText(item.type)})`;
+        for (const item of planItems) {
+            const notesSuffix = item.notes ? ` - ${item.notes}` : '';
+            planList = planList + `\n  - ${item.food.name} (${item.assigned} - ${GetTypeText(item.type)})${notesSuffix}`;
+        }
 
         // Format any alert ingredients into a list
         let ingredientsList = "";
