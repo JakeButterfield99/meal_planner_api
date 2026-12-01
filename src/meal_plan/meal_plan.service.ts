@@ -70,7 +70,24 @@ export class MealPlanService {
             notes: dto.notes
         });
 
-        return await this.planItemRepo.save(planItem);
+        const savedPlanItem = await this.planItemRepo.save(planItem);
+
+        // Update the food's lastAddedTime
+        food.lastAddedTime = new Date();
+
+        // Auto-tag food with plan type if not already tagged
+        if (dto.type !== undefined && dto.type !== null) {
+            if (!food.tags) {
+                food.tags = [];
+            }
+            if (!food.tags.includes(dto.type)) {
+                food.tags.push(dto.type);
+            }
+        }
+
+        await this.foodRepo.save(food);
+
+        return savedPlanItem;
     }
 
     async UpdatePlanItem(id: number, dto: PlanItemDto) {

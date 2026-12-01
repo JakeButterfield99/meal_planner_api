@@ -20,6 +20,9 @@ export class Food {
     @Column({ type: "jsonb", nullable: true })
     recipes: Recipe[];
 
+    @Column({ type: 'timestamp', nullable: true })
+    lastAddedTime?: Date;
+
     @OneToMany(() => PlanItem, planItem => planItem.food)
     planItems: PlanItem[];
 }

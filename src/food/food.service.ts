@@ -22,9 +22,11 @@ export class FoodService {
     }
 
     async findAll(): Promise<Food[]> {
-        return this.foodRepo.find({
-            order: { name: "ASC" }
-        });
+        return this.foodRepo.createQueryBuilder('food')
+            .orderBy('food.lastAddedTime IS NULL', 'ASC')
+            .addOrderBy('food.lastAddedTime', 'DESC')
+            .addOrderBy('food.name', 'ASC')
+            .getMany();
     }
 
     async findOne(id: number): Promise<Food> {
