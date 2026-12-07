@@ -54,4 +54,9 @@ export class MealPlanController {
     NotifyMealPlan() {
         return this.mealPlanService.NotifyMealPlan();
     }
+
+    @Get("/todays_dinner")
+    GetTodaysDinner() {
+        return this.mealPlanService.GetTodaysDinner();
+    }
 }

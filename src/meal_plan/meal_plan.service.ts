@@ -144,6 +144,20 @@ export class MealPlanService {
         return this.GetAlertIngredients();
     }
 
+    async GetTodaysDinner(): Promise<string | null> {
+        const today = GetDateKey(new Date());
+        const dinnerItem = await this.planItemRepo.findOneBy({
+            date: today,
+            type: 2  // MealType.DINNER = 2
+        });
+
+        if (!dinnerItem || !dinnerItem.food) {
+            return null;
+        }
+
+        return dinnerItem.food.name;
+    }
+
     async NotifyMealPlan() {
         this.logger.debug('Running scheduled task at 8PM');
 
