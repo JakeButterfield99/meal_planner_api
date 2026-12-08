@@ -43,7 +43,7 @@ export class ImageService {
             const response = await this.openai.images.generate({
                 model: 'gpt-image-2.5-sunburst',
                 prompt,
-                size: '512x512',
+                size: '1024x1024',
                 quality: 'low',
             });
 
