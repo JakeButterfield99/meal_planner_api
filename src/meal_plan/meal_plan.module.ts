@@ -12,10 +12,12 @@ import { NotificationService } from 'src/notifications/notification.service';
 import { ConfigService } from '@nestjs/config';
 import { AlertIngredient } from './entities/alert_ingredient.entity';
 import { RecipeService } from 'src/recipes/recipe.service';
+import { AlexaController } from './alexa.controller';
+import { AlexaAuthGuard } from './alexa-auth.guard';
 
 @Module({
     imports: [TypeOrmModule.forFeature([MealPlan, PlanItem, Food, AlertIngredient])],
-    controllers: [MealPlanController],
-    providers: [MealPlanService, FoodService, NotificationService, ConfigService, RecipeService],
+    controllers: [MealPlanController, AlexaController],
+    providers: [MealPlanService, FoodService, NotificationService, ConfigService, RecipeService, AlexaAuthGuard],
 })
 export class MealPlanModule { }

@@ -6,7 +6,7 @@ import { Cron, CronExpression } from '@nestjs/schedule';
 import { NotificationService } from "src/notifications/notification.service";
 
 import { MealPlan } from "./entities/meal_plan.entity";
-import { PlanItem } from "./entities/plan_item.entity";
+import { MealType, PlanItem } from "./entities/plan_item.entity";
 import { AddPlanNoteDto, PlanItemDto } from "./dto/plan_item.dto";
 import { Food } from "src/food/food.entity";
 import { AlertIngredient } from "./entities/alert_ingredient.entity";
@@ -144,11 +144,10 @@ export class MealPlanService {
         return this.GetAlertIngredients();
     }
 
-    async GetTodaysDinner(): Promise<string | null> {
-        const today = GetDateKey(new Date());
+    async GetTodaysDinner(today: string = GetDateKey(new Date())): Promise<string | null> {
         const dinnerItem = await this.planItemRepo.findOneBy({
             date: today,
-            type: 2  // MealType.DINNER = 2
+            type: MealType.DINNER
         });
 
         if (!dinnerItem || !dinnerItem.food) {
