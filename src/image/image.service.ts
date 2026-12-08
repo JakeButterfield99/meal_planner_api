@@ -41,9 +41,9 @@ export class ImageService {
             const prompt = util.format(IMAGE_GEN_PROMPT, food.name);
 
             const response = await this.openai.images.generate({
-                model: 'gpt-image-1-mini',
+                model: 'gpt-image-2.5-sunburst',
                 prompt,
-                size: '1024x1024',
+                size: '512x512',
                 quality: 'low',
             });
 
